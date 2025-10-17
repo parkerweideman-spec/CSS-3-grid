@@ -1,0 +1,112 @@
+:root {
+  --body-bg: #E0E6F8;
+  --header-bg: #3BC1EB;
+  --header-text: #ffffff;
+  --sidebar-bg: #3B8AEB;
+  --box-bg: #8067EB;
+  --social-footer-bg: #6C4BD1;
+  --social-footer-text: #ffffff;
+  --main-footer-bg: #3B52EB;
+  --main-footer-text: #ffffff;
+  --text-color: #ffffff;
+  --paragraph-color: #000000;
+}
+
+body {
+  background-color: var(--body-bg);
+  font-family: Arial, sans-serif;
+  margin: 0;
+  color: var(--paragraph-color);
+}
+
+header {
+  background-color: var(--header-bg);
+  color: var(--header-text);
+  text-align: center;
+  padding: 15px;
+  border-radius: 0 0 10px 10px;
+}
+
+a {
+  color: #3B52EB;
+  text-decoration: underline;
+  font-weight: normal;
+}
+
+a:hover {
+  color: #8067EB;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  grid-template-areas: 
+    "sidebar main";
+  gap: 20px;
+  padding: 20px;
+}
+
+.sidebar {
+  grid-area: sidebar;
+  background-color: var(--sidebar-bg);
+  color: var(--text-color);
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.main-content {
+  grid-area: main;
+  display: grid;
+  grid-template-rows: repeat(auto-fit, minmax(150px, auto));
+  gap: 20px;
+}
+
+.box {
+  background-color: var(--box-bg);
+  color: var(--text-color);
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.social-footer {
+  background-color: var(--social-footer-bg);
+  color: var(--social-footer-text);
+  text-align: center;
+  padding: 20px;
+}
+
+.social {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.social img {
+  width: 70px;
+  height: 70px;
+  border-radius: 5px;
+}
+
+.main-footer {
+  background-color: var(--main-footer-bg);
+  color: var(--main-footer-text);
+  text-align: center;
+  padding: 10px;
+  border-radius: 10px 10px 0 0;
+  margin-top: 10px;
+}
+
+@media only screen and (max-width: 500px) {
+  .grid-container {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "sidebar"
+        "main";
+  }
+
+  .social img {
+      width: 60px;
+      height: 60px;
+  }
+}
